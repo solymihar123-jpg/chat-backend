@@ -1,9 +1,12 @@
 import { WebSocketServer } from "ws";
 
-const wss = new WebSocketServer({ port: 8080 });
+const PORT = process.env.PORT || 8080;
 
+const wss = new WebSocketServer({ port: PORT });
+
+console.log(`🚀 WebSocket server running on ws://localhost:${PORT}`);
 wss.on("connection", (ws) => {
-  console.log("New client connected");
+console.log("New client connected");
 
 ws.on("message", (msg) => {
   let data;
